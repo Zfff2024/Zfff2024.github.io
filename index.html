@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>❤️ 给文玲玲的专属小惊喜 ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background-color: #fff0f5;
+            font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+        }
+        .container {
+            z-index: 10;
+            padding: 20px;
+        }
+        h1 {
+            color: #e63963;
+            font-size: 2.8em;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(230, 57, 99, 0.2);
+        }
+        .love-text {
+            font-size: 1.8em;
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 40px;
+        }
+        .btn {
+            padding: 15px 30px;
+            background: linear-gradient(45deg, #ff69b4, #ffc0cb);
+            border: none;
+            border-radius: 30px;
+            font-size: 1.3em;
+            color: #fff;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 105, 180, 0.3);
+        }
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 105, 180, 0.4);
+        }
+        .heart {
+            position: absolute;
+            color: #ff1493;
+            font-size: 24px;
+            animation: fall 3s linear infinite;
+            z-index: 1;
+            user-select: none;
+        }
+        @keyframes fall {
+            0% {
+                transform: translateY(-50px) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>💖 老婆大人我最爱你 💖</h1>
+        <div class="love-text">
+            文玲玲是全世界最可爱、最温柔、最漂亮的人<br>
+            ✨ 每天都超级超级喜欢你 ✨<br>
+            ❤️ 老婆永远是对的 ❤️<br>
+            ❤️ 如果老婆错了，请参考第一条 ❤️
+        </div>
+        <button class="btn" onclick="alert('😘 么么哒 老婆最乖 😘\n爱你的老公 永远爱你 ❤️')">
+            点一下 → 接收老公的爱 ❤️
+        </button>
+    </div>
+
+    <script>
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 2 + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+        setInterval(createHeart, 200);
+    </script>
+</body>
+</html>
